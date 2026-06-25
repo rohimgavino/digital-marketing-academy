@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kurikulum digital marketing menyeluruh selama 24 minggu.">
+  <title>Orbit - Digital Marketing Academy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <nav class="nav">
+    <a class="brand" href="#top"><span class="brand-mark">O</span><span>ORBIT<span class="lime">.</span></span></a>
+    <div class="nav-links">
+      <a href="#roadmap">Kurikulum</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#ebook">Ebook</a>
+    </div>
+    <button class="icon-button" id="themeButton" aria-label="Ganti tema">◐</button>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <div class="pill"><span class="pulse"></span> Learning path · 24 minggu</div>
+        <h1>Belajar marketing yang <em>menghasilkan.</em></h1>
+        <p class="lead">Dari memahami pasar sampai membaca ROAS. Kurikulum praktis untuk membangun skill, portofolio, dan sistem pemasaran yang utuh.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#roadmap">Mulai belajar <span>↗</span></a>
+          <button class="button ghost" id="openEbookHero">Baca ebook</button>
+        </div>
+        <div class="hero-meta">
+          <div><strong>10</strong><span>fase belajar</span></div>
+          <div><strong>24</strong><span>modul mingguan</span></div>
+          <div><strong>12+</strong><span>proyek praktik</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="dashboard-card glass">
+          <div class="card-head"><span>Learning velocity</span><span class="live">LIVE</span></div>
+          <div class="chart" aria-hidden="true">
+            <svg viewBox="0 0 520 190" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c8ff47" stop-opacity=".35"/>
+                  <stop offset="100%" stop-color="#c8ff47" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="area" d="M0,165 C55,150 70,158 115,122 C155,90 185,126 225,98 C270,66 293,94 335,58 C380,22 412,64 455,34 C480,19 502,16 520,8 L520,190 L0,190Z"/>
+              <path class="line" d="M0,165 C55,150 70,158 115,122 C155,90 185,126 225,98 C270,66 293,94 335,58 C380,22 412,64 455,34 C480,19 502,16 520,8"/>
+            </svg>
+          </div>
+          <div class="metric-row">
+            <div><span>Progress</span><strong id="heroProgress">0%</strong></div>
+            <div><span>Modul selesai</span><strong id="heroDone">0/24</strong></div>
+          </div>
+        </div>
+        <div class="floating-card glass"><span class="mini-icon">⌁</span><div><strong>Learn → Build</strong><small>Teori langsung jadi portofolio</small></div></div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Topik pembelajaran">
+      <div>STRATEGY <i>✦</i> CONTENT <i>✦</i> SEO <i>✦</i> META ADS <i>✦</i> GOOGLE ADS <i>✦</i> ANALYTICS <i>✦</i> CRM <i>✦</i> COPYWRITING <i>✦</i></div>
+    </section>
+
+    <section class="section progress-section">
+      <div class="section-intro">
+        <span class="kicker">Your command center</span>
+        <h2>Satu jalur. Skill yang utuh.</h2>
+        <p>Centang modul yang selesai. Progres tersimpan otomatis di perangkat ini.</p>
+      </div>
+      <div class="progress-panel glass">
+        <div class="progress-copy">
+          <span>Progres keseluruhan</span>
+          <strong id="progressPercent">0%</strong>
+          <small id="progressMessage">Perjalanan dimulai dari satu modul.</small>
+        </div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <div class="progress-stats">
+          <span><b id="doneCount">0</b> selesai</span>
+          <span><b id="remainingCount">24</b> tersisa</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="section-top">
+        <div class="section-intro">
+          <span class="kicker">The roadmap</span>
+          <h2>Kurikulum 24 minggu.</h2>
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="roadmap-grid" id="moduleGrid"></div>
+    </section>
+
+    <section class="section projects">
+      <div class="section-intro">
+        <span class="kicker">Portfolio first</span>
+        <h2>Belajar dengan membangun.</h2>
+        <p>Setiap fase menghasilkan artefak nyata yang bisa ditunjukkan kepada klien atau recruiter.</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card lime-card"><span>01</span><h3>90-Day Growth Plan</h3><p>Riset pasar, persona, positioning, funnel, channel, dan KPI.</p><b>Strategy</b></article>
+        <article class="project-card"><span>02</span><h3>Content Engine</h3><p>Brand voice, kalender 30 hari, 10 konten, serta sistem repurposing.</p><b>Creative</b></article>
+        <article class="project-card"><span>03</span><h3>Conversion Campaign</h3><p>Landing page, iklan, tracking, CRM, dashboard, dan laporan ROAS.</p><b>Performance</b></article>
+      </div>
+    </section>
+
+    <section class="section toolkit" id="toolkit">
+      <div class="section-intro">
+        <span class="kicker">Mini toolkit</span>
+        <h2>Hitung sebelum memutuskan.</h2>
+        <p>Kalkulator cepat untuk mengevaluasi performa kampanye.</p>
+      </div>
+      <div class="calculator glass">
+        <div class="calc-inputs">
+          <label>Biaya iklan (Rp)<input id="adSpend" type="number" value="1000000" min="0"></label>
+          <label>Pendapatan dari iklan (Rp)<input id="revenue" type="number" value="3500000" min="0"></label>
+          <label>Jumlah lead<input id="leads" type="number" value="50" min="0"></label>
+          <label>Jumlah transaksi<input id="sales" type="number" value="10" min="0"></label>
+        </div>
+        <div class="calc-results">
+          <div><span>ROAS</span><strong id="roas">3.50x</strong><small>Pendapatan ÷ biaya iklan</small></div>
+          <div><span>CPL</span><strong id="cpl">Rp20.000</strong><small>Biaya per lead</small></div>
+          <div><span>Conversion</span><strong id="conversion">20%</strong><small>Transaksi ÷ lead</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ebook-section" id="ebook">
+      <div class="ebook-shell">
+        <div class="ebook-cover" aria-hidden="true">
+          <span class="cover-top">ORBIT FIELD GUIDE · 2026</span>
+          <div class="cover-orbit"><i></i><b>O</b></div>
+          <h3>DIGITAL<br>MARKETING<br>PLAYBOOK</h3>
+          <small>Strategi · Eksekusi · Analitik</small>
+        </div>
+        <div class="ebook-info">
+          <span class="kicker">Included ebook</span>
+          <h2>Bawa kurikulumnya ke mana saja.</h2>
+          <p>Ebook ringkas berisi fondasi, framework, checklist, metrik, template kampanye 90 hari, dan roadmap praktik.</p>
+          <ul>
+            <li>Framework strategi dan customer journey</li>
+            <li>Checklist konten, SEO, iklan, CRM, dan analytics</li>
+            <li>Template eksperimen dan laporan mingguan</li>
+          </ul>
+          <div class="hero-actions">
+            <button class="button primary" id="openEbook">Baca di web</button>
+            <a class="button ghost" href="output/pdf/digital-marketing-playbook.pdf" download>Unduh PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <span class="kicker">Start before you're ready</span>
+      <h2>Skill tumbuh saat dipakai.</h2>
+      <p>Pilih satu bisnis nyata. Kerjakan satu modul minggu ini. Publikasikan hasilnya.</p>
+      <a class="button dark" href="#roadmap">Buka modul pertama ↗</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#top"><span class="brand-mark">O</span><span>ORBIT<span class="lime">.</span></span></a>
+    <p>Digital Marketing Academy · Belajar dengan membangun.</p>
+    <span>Local-first · No login required</span>
+  </footer>
+
+  <dialog id="moduleDialog">
+    <button class="dialog-close" aria-label="Tutup">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+  <dialog id="ebookDialog" class="ebook-dialog">
+    <button class="dialog-close" aria-label="Tutup">×</button>
+    <iframe title="Digital Marketing Playbook" src="ebook.html"></iframe>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
