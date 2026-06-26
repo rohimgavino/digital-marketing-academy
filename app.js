@@ -32,6 +32,124 @@ const grid = document.querySelector("#moduleGrid");
 const dialog = document.querySelector("#moduleDialog");
 const dialogContent = document.querySelector("#dialogContent");
 
+const weekLessons = {
+  1: {
+    objective: "Mampu menjelaskan nilai utama sebuah bisnis, memilih segmen pelanggan paling masuk akal, lalu merumuskan positioning dan bauran marketing awal.",
+    chapters: [
+      {
+        title: "Value Proposition",
+        material: "Value proposition adalah alasan spesifik kenapa pelanggan memilih sebuah produk. Fokusnya bukan daftar fitur, tetapi perubahan yang dirasakan pelanggan: masalah apa yang selesai, hasil apa yang lebih mudah dicapai, dan risiko apa yang berkurang.",
+        example: "Kedai kopi dekat kampus tidak hanya menjual kopi. Nilainya bisa berupa tempat kerja singkat yang nyaman, harga terjangkau, Wi-Fi stabil, dan minuman yang konsisten untuk mahasiswa yang punya jeda kelas.",
+        practice: "Tulis satu kalimat: Untuk [segmen], bisnis ini membantu [pekerjaan/masalah] dengan [solusi] sehingga [hasil]."
+      },
+      {
+        title: "Segmentasi, Targeting, dan Positioning",
+        material: "Segmentasi memecah pasar menjadi kelompok yang punya kebutuhan dan perilaku mirip. Targeting memilih kelompok paling prioritas. Positioning menentukan tempat yang ingin ditempati brand di benak pelanggan dibanding alternatif lain.",
+        example: "Laundry kiloan bisa menarget mahasiswa kos, pekerja kantoran, atau keluarga muda. Masing-masing butuh pesan, harga, dan kanal berbeda.",
+        practice: "Buat tiga segmen calon pelanggan, beri skor 1-5 untuk ukuran pasar, urgensi masalah, kemampuan bayar, dan kemudahan dijangkau."
+      },
+      {
+        title: "4P/7P dan North-Star Metric",
+        material: "4P membantu menerjemahkan strategi menjadi keputusan nyata: product, price, place, promotion. Untuk jasa, tambahkan people, process, dan physical evidence. North-star metric adalah angka utama yang paling mewakili nilai yang berhasil diberikan bisnis.",
+        example: "Untuk kursus online, north-star metric bisa berupa jumlah murid yang menyelesaikan modul pertama, bukan sekadar follower Instagram.",
+        practice: "Isi 4P/7P untuk bisnis pilihanmu dan pilih satu north-star metric yang bisa dipantau mingguan."
+      }
+    ],
+    schedule: [
+      "Hari 1: pahami value proposition dan tulis draft untuk satu bisnis.",
+      "Hari 2: pelajari segmentasi dan targeting, lalu buat tiga opsi segmen.",
+      "Hari 3: pelajari positioning dan 4P/7P.",
+      "Hari 4: pilih satu bisnis nyata untuk dianalisis.",
+      "Hari 5: buat audit marketing bisnis tersebut.",
+      "Hari 6: perbaiki hasil dan tulis kesimpulan.",
+      "Hari 7: evaluasi, simpan portofolio, lalu tandai selesai."
+    ],
+    caseStudy: "Pilih bisnis lokal yang mudah diamati, misalnya coffee shop, barbershop, laundry, katering, jasa desain, atau toko online kecil. Amati profil pelanggan, harga, promosi, review, konten sosial media, dan pengalaman pembelian. Tujuannya bukan menilai sempurna atau tidak, tetapi menemukan peluang perbaikan yang masuk akal.",
+    resources: [
+      "HubSpot Academy: Marketing fundamentals dan value proposition.",
+      "Google Skillshop: dasar perilaku pelanggan dan tujuan bisnis.",
+      "Think with Google: artikel tentang consumer insights dan positioning.",
+      "Buku rujukan: Positioning oleh Al Ries & Jack Trout, dan Marketing Management oleh Kotler & Keller."
+    ],
+    exercises: [
+      "Tulis value proposition bisnis dalam maksimal 25 kata.",
+      "Bandingkan bisnis tersebut dengan dua kompetitor terdekat.",
+      "Temukan satu bukti dari pelanggan: review, komentar, testimoni, atau percakapan.",
+      "Buat rekomendasi tiga perbaikan marketing yang bisa dilakukan minggu depan."
+    ],
+    quiz: [
+      {q: "Apa bedanya fitur dan value proposition?", a: "Fitur menjelaskan apa yang dimiliki produk; value proposition menjelaskan manfaat dan hasil yang berarti bagi pelanggan."},
+      {q: "Kenapa targeting tidak boleh terlalu umum?", a: "Pesan, kanal, harga, dan penawaran akan sulit tajam jika semua orang dianggap target utama."},
+      {q: "Apa fungsi north-star metric?", a: "Menjadi angka utama untuk memastikan aktivitas marketing benar-benar mendorong nilai bisnis."}
+    ],
+    template: [
+      "Nama bisnis:",
+      "Produk/jasa utama:",
+      "Target pelanggan prioritas:",
+      "Masalah pelanggan:",
+      "Value proposition:",
+      "Positioning statement:",
+      "4P/7P ringkas:",
+      "North-star metric:",
+      "Tiga temuan audit:",
+      "Tiga rekomendasi perbaikan:",
+      "Link/file portofolio:"
+    ],
+    portfolio: "Simpan hasil sebagai dokumen 2-4 halaman, Notion page, Google Docs, atau PDF. Struktur minimal: ringkasan bisnis, target pelanggan, value proposition, positioning, 4P/7P, temuan audit, rekomendasi, dan lampiran bukti."
+  }
+};
+
+function getLesson(m) {
+  if (weekLessons[m.w]) return weekLessons[m.w];
+  return {
+    objective: `Menguasai dasar ${m.t.toLowerCase()} dan mengubahnya menjadi artefak portofolio: ${m.project.toLowerCase()}`,
+    chapters: m.topics.map((topic, index) => ({
+      title: topic,
+      material: `Pelajari konsep inti ${topic.toLowerCase()}, istilah penting, contoh penerapan, dan metrik yang biasanya dipakai untuk mengevaluasi hasilnya.`,
+      example: `Terapkan ${topic.toLowerCase()} pada satu bisnis nyata agar pembelajaran tidak berhenti sebagai teori.`,
+      practice: `Buat catatan satu halaman berisi definisi, insight, dan keputusan praktis dari topik ${index + 1}.`
+    })),
+    schedule: [
+      "Hari 1: baca tujuan minggu ini dan topik pertama.",
+      "Hari 2: pelajari topik kedua serta catat contoh nyata.",
+      "Hari 3: pelajari topik ketiga dan rangkum keputusan penting.",
+      "Hari 4: pilih satu bisnis nyata sebagai objek praktik.",
+      "Hari 5: kerjakan proyek minggu ini dengan data yang tersedia.",
+      "Hari 6: rapikan output, validasi asumsi, dan tulis kesimpulan.",
+      "Hari 7: simpan sebagai portofolio, evaluasi, lalu tandai selesai."
+    ],
+    caseStudy: "Gunakan bisnis yang mudah diamati dan punya jejak digital: website, marketplace, Instagram, TikTok, Google Business Profile, email, atau iklan. Ambil keputusan berdasarkan bukti yang bisa kamu tunjukkan.",
+    resources: [
+      "Google Skillshop atau Think with Google untuk referensi praktis.",
+      "HubSpot Academy untuk fondasi inbound, konten, CRM, dan reporting.",
+      "Meta Blueprint untuk topik sosial media, kreator, dan iklan Meta.",
+      "Dokumentasi resmi platform yang relevan dengan topik minggu ini."
+    ],
+    exercises: [
+      `Buat ringkasan ${m.t} dalam 10 bullet.`,
+      "Kumpulkan minimal tiga bukti dari bisnis nyata.",
+      `Hubungkan setiap topik dengan proyek: ${m.project}.`,
+      "Tulis satu rekomendasi prioritas dengan alasan bisnisnya."
+    ],
+    quiz: [
+      {q: `Apa keputusan paling penting dalam ${m.t}?`, a: "Keputusan yang mengubah prioritas eksekusi, bukan hanya menambah aktivitas."},
+      {q: "Bukti apa yang dipakai sebelum membuat rekomendasi?", a: "Data pelanggan, observasi kanal digital, performa konten/iklan, review, atau wawancara singkat."},
+      {q: "Kapan modul ini layak ditandai selesai?", a: "Setelah proyek minggu ini selesai dan hasilnya disimpan sebagai portofolio."}
+    ],
+    template: [
+      "Nama bisnis:",
+      "Tujuan minggu ini:",
+      "Tiga insight utama:",
+      "Data/bukti yang dipakai:",
+      `Output proyek (${m.project}):`,
+      "Rekomendasi prioritas:",
+      "Metrik untuk dievaluasi:",
+      "Link/file portofolio:"
+    ],
+    portfolio: `Simpan hasil proyek "${m.project}" sebagai dokumen, spreadsheet, slide, dashboard, atau halaman portofolio yang mudah dibuka kembali.`
+  };
+}
+
 function renderFilters() {
   const phases = ["Semua", ...new Set(modules.map(m => m.f))];
   document.querySelector("#filters").innerHTML = phases.map(f =>
@@ -52,22 +170,104 @@ function renderModules() {
   document.querySelectorAll(".module-card").forEach(card => card.onclick = () => openModule(+card.dataset.week));
 }
 
+function renderList(items, className = "") {
+  return `<ul class="${className}">${items.map(item => `<li>${item}</li>`).join("")}</ul>`;
+}
+
+function renderChapters(chapters) {
+  return chapters.map((chapter, index) => `
+    <article class="lesson-chapter">
+      <span>Bab ${index + 1}</span>
+      <h5>${chapter.title}</h5>
+      <p>${chapter.material}</p>
+      <div class="chapter-note"><b>Contoh:</b> ${chapter.example}</div>
+      <div class="chapter-note"><b>Latihan:</b> ${chapter.practice}</div>
+    </article>
+  `).join("");
+}
+
+function renderQuiz(quiz) {
+  return quiz.map((item, index) => `
+    <details class="quiz-item">
+      <summary>${index + 1}. ${item.q}</summary>
+      <p>${item.a}</p>
+    </details>
+  `).join("");
+}
+
 function openModule(week) {
   const m = modules.find(x => x.w === week);
+  const lesson = getLesson(m);
+  const previous = week > 1 ? week - 1 : modules.length;
+  const next = week < modules.length ? week + 1 : 1;
   dialogContent.innerHTML = `
     <span class="dialog-week">Week ${String(m.w).padStart(2,"0")} · ${m.f}</span>
-    <h2>${m.t}</h2><p>${m.d}</p>
-    <h4>Yang dipelajari</h4><ul>${m.topics.map(t=>`<li>${t}</li>`).join("")}</ul>
+    <h2>${m.t}</h2>
+    <p>${m.d}</p>
+    <section class="lesson-block lesson-flow">
+      <h4>Alur belajar 1 minggu</h4>
+      <ol>
+        <li>Baca tujuan dan tiga topik utama.</li>
+        <li>Cari/pelajari materi sekitar 30-60 menit per topik.</li>
+        <li>Terapkan pada satu bisnis nyata.</li>
+        <li>Kerjakan proyek minggu tersebut.</li>
+        <li>Simpan hasilnya sebagai portofolio.</li>
+        <li>Klik Tandai selesai setelah proyek benar-benar selesai.</li>
+      </ol>
+    </section>
+    <section class="lesson-block">
+      <h4>Tujuan minggu ini</h4>
+      <p>${lesson.objective}</p>
+      <h4>Topik utama</h4>
+      ${renderList(m.topics, "topic-list")}
+    </section>
+    <section class="lesson-block">
+      <h4>Materi pelajaran</h4>
+      <div class="chapter-grid">${renderChapters(lesson.chapters)}</div>
+    </section>
+    <section class="lesson-block">
+      <h4>Rencana harian</h4>
+      ${renderList(lesson.schedule, "timeline-list")}
+    </section>
+    <section class="lesson-block">
+      <h4>Contoh kasus</h4>
+      <p>${lesson.caseStudy}</p>
+      <h4>Referensi belajar</h4>
+      ${renderList(lesson.resources, "resource-list")}
+    </section>
+    <section class="lesson-block">
+      <h4>Latihan</h4>
+      ${renderList(lesson.exercises, "exercise-list")}
+      <h4>Kuis singkat</h4>
+      <div class="quiz-list">${renderQuiz(lesson.quiz)}</div>
+    </section>
+    <section class="lesson-block">
+      <h4>Template tugas yang dapat diisi</h4>
+      ${renderList(lesson.template, "template-list")}
+      <h4>Portofolio</h4>
+      <p>${lesson.portfolio}</p>
+    </section>
     <h4>Proyek minggu ini</h4><p>${m.project}</p>
-    <button class="button ${completed.has(m.w)?"ghost":"primary"} complete-button" data-complete="${m.w}">
-      ${completed.has(m.w)?"Tandai belum selesai":"Tandai selesai ✓"}
-    </button>`;
+    <div class="dialog-actions">
+      <button class="button ghost" data-open-week="${previous}">Minggu sebelumnya</button>
+      <button class="button ${completed.has(m.w)?"ghost":"primary"} complete-button" data-complete="${m.w}">
+        ${completed.has(m.w)?"Tandai belum selesai":"Tandai selesai ✓"}
+      </button>
+      <button class="button primary" data-open-week="${next}">Lanjut ke Week ${String(next).padStart(2,"0")}</button>
+    </div>`;
+  dialogContent.querySelectorAll("[data-open-week]").forEach(button => {
+    button.onclick = () => openModule(+button.dataset.openWeek);
+  });
   dialogContent.querySelector("[data-complete]").onclick = () => {
     completed.has(week) ? completed.delete(week) : completed.add(week);
     localStorage.setItem(storageKey, JSON.stringify([...completed]));
     updateProgress(); renderModules(); dialog.close();
   };
-  dialog.showModal();
+  if (!dialog.open) {
+    dialog.showModal();
+  } else {
+    dialog.scrollTo({top: 0, behavior: "smooth"});
+  }
 }
 
 function updateProgress() {
